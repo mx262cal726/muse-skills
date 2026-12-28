@@ -10,6 +10,10 @@ from then on. No code to write. If you can download a file, you can install a sk
 
 Know what a piece of work costs **before** your Muse starts it.
 
+![Token Cost Meter — sample quote](token-cost-meter/quote-chart-demo.png)
+
+*The price before the work starts: a sample Token Cost Meter quote.*
+
 Your subscription meter only shows one cumulative percentage — you can't see what any
 single job costs until the pool is gone. Token Cost Meter turns that one number into a
 price list: your Muse measures your usage around a job, quotes the expected cost in
