@@ -6,7 +6,7 @@ from then on. No code to write. If you can download a file, you can install a sk
 
 ## In this repo
 
-### Token Cost Meter (v1.0.0)
+### Token Cost Meter (v1.0.1)
 
 Know what a piece of work costs **before** your Muse starts it.
 
@@ -22,8 +22,8 @@ work after the fact. It ships with a measured baseline rate card (Muse Video 2 v
 generation, drawn video builds, narration, images, and small everyday tasks) and offers
 an optional one-time calibration to price things precisely on your own plan.
 
-**Download:** grab `token-cost-meter-skill-v1.0.0.zip` (or the raw `SKILL.md`) from the
-[Token Cost Meter release](../../releases/tag/token-cost-meter-v1.0.0).
+**Download:** grab `token-cost-meter-skill-v1.0.1.zip` (or the raw `SKILL.md`) from the
+[Token Cost Meter release](../../releases/tag/token-cost-meter-v1.0.1).
 
 **Install:** unzip it and give the `token-cost-meter` folder to your Muse — drop it in
 your Muse skills folder, or just share the file with your Muse and ask it to save it
