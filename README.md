@@ -20,9 +20,9 @@ Your subscription meter only shows one cumulative percentage — you can't see w
 
 **Use it:** ask your Muse things like *"What will this cost me?"* or *"Quote me before you build that."* Your Muse will quote first and wait for your go-ahead.
 
-### Listening Modes (v1.2.0)
+### Listening Modes (v1.3.0)
 
-Two listening modes for live voice calls with Muse — name-only and active listening, switchable by voice, with an idle auto-drop and call companion cues.
+Two listening modes for live voice calls with Muse — name-only and active listening, switchable by voice, with an idle auto-drop, call companion cues, and stop-listening / don't-respond cues.
 
 ## More skills coming
 
