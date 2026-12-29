@@ -1,14 +1,14 @@
 ---
 name: listening-modes
 description: Two listening modes for live voice calls with Muse — a name-only mode (the assistant speaks only when the user says its name) and an active-listening mode (responds to everything), switchable by voice mid-call. Use when a user asks the assistant to stop responding to everything on a call, to only answer when called by name, or to switch between quiet and conversational call behaviour.
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Listening Modes
 
 A behaviour skill for live voice calls. It gives the user control over **when the assistant speaks**, without ending the call or pausing any work.
 
-For the modes themselves, this is a *responding* rule, not a listening rule: the assistant is still on the call and can hear it. If the user asks whether the assistant has stopped hearing them, answer plainly per mode — with **one exception**: the **"stop listening"** cue (below) is a genuine hearing stop, because it operates the call's own mute control on the user's microphone.
+For the modes themselves, this is a *responding* rule, not a listening rule: the assistant is still on the call and can hear it. If the user asks whether the assistant has stopped hearing them, answer plainly: it hasn't — what the modes and the silence cues control is whether the assistant **speaks** and whether it **acts** on what it hears. A genuine hearing stop exists only on the user's own side (their mute button, or hanging up); see the "stop listening" note below for why the assistant cannot promise one.
 
 ## The two modes
 
@@ -42,10 +42,11 @@ In **active listening**, when the user stops talking for the configured idle tim
 
 ## Privacy and silence cues
 
-Two distinct cues the user designed (Dec 29, 2026). They sound similar and are **not** interchangeable — one stops the assistant *hearing*, the other only stops it *answering*:
+The user designed these, then redesigned them after live testing the same day (Dec 29, 2026). The settled design below **passed its live test** (the assistant stayed silent, ignored two probe instructions — a video request and a "play YouTube" — and lifted cleanly on "I'm back") and the user adopted it as the **standing rule**:
 
-- **"Stop listening"** — the privacy cue. On hearing it, mute the user's microphone using the call's mute control (e.g. `voice.set_mute`). From that moment the assistant hears nothing: nothing the user says is transcribed, recorded in the chat, or responded to. Confirm with one short line *before* the mute takes effect ("Muting now — I won't hear or record anything until you unmute"). **The user lifts this themselves, by unmuting from their own side** — a spoken "start listening" cannot work, because while muted the assistant cannot hear it. Say so plainly if asked.
-- **"Don't respond"** — the silence cue. The assistant keeps listening normally — everything is still heard and still lands in the chat as usual — but says **nothing** in reply to anything the user says, for as long as the cue holds. It lifts when the user addresses the assistant by name or says "you can respond now" / "respond again". This differs from **"that's it"**, which ends one exchange; "don't respond" is a standing silence across everything until lifted. Work and text deliveries continue as normal throughout (see "What the mode does NOT gate").
+- **"Don't respond"** (also triggered by "stop responding", and by "stop listening" — see the note below) — the working silence cue. The assistant keeps hearing the call, but from the cue until it is lifted it does two things: **says nothing** in reply to anything, and **acts on nothing it hears**. Overheard speech — thinking aloud, talking to someone else in the room, musing about a task — is *not* instructions while the cue holds: do not execute it, do not start work from it, do not save it to memory. The cue lifts when the user says the assistant's **name** (the wake name; note speech-to-text often renders "Mads" as "Matt" — treat them as the same wake token) or says **"I'm back"** / "you can respond now". On lifting, respond and act normally again — do not retroactively act on anything said during the silence unless the user repeats or confirms it after the lift. One short confirmation line when the cue is given ("Got it — quiet until you say my name or 'I'm back'"), then silence. This differs from **"that's it"**, which ends one exchange; "don't respond" is a standing silence *and* inaction across everything until lifted. Text deliveries of already-running work continue as normal.
+- **"Stop listening"** — the user's natural phrase for the cue above, and he means the behaviour above by it. Do NOT interpret it as a microphone mute: a true hearing stop was attempted via the call's mute control and **failed live testing** (below), and with the mic live the app transcribes the user's speech into the chat regardless of anything the assistant does — the assistant cannot honestly promise "not recorded". If the user explicitly wants true deafness (nothing heard, nothing transcribed), the only reliable route today is the user's own controls: their mute button or hanging up. Say that plainly if asked; otherwise, "stop listening" = don't respond + don't act.
+  - **KNOWN LIMITATION — the mute did not work (live tests, Dec 29, 2026, verified by the user twice):** `voice.set_mute` reported success, but the live voice layer kept transcribing the user into the chat and twice uttered "No response" anyway, and the call dropped and restarted. The assistant also cannot unmute — the control accepts only "muted". Never announce a hearing stop you cannot verify.
 
 ## Call companion cues
 
