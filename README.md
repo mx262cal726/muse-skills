@@ -1,6 +1,6 @@
 # Muse Skills — free skills you can give your Muse
 
-A growing toolkit of free, ready-to-use **skills for Muse**. A skill is a playbook: download one, hand it to your Muse, and your Muse knows how to do that job — your way — from then on. No code to write. If you can download a file, you can install a skill.
+A growing toolkit of free, ready-to-use **skills for Muse**. A skill is a playbook: download one, hand it to your Muse, and it gains that ability. No code, no setup beyond giving your Muse the file.
 
 ## In this repo
 
@@ -20,10 +20,10 @@ Your subscription meter only shows one cumulative percentage — you can't see w
 
 **Use it:** ask your Muse things like *"What will this cost me?"* or *"Quote me before you build that."* Your Muse will quote first and wait for your go-ahead.
 
-### Listening Modes (v1.4.0)
+### Listening Modes (v1.11.0)
 
-Two listening modes for live voice calls with Muse — name-only and active listening, switchable by voice, with an idle auto-drop, call companion cues, and the tested silence cues: say "don't respond" (or "stop listening") and Muse goes quiet and acts on nothing it overhears until you say its name or "I'm back".
+Two voice-switchable listening modes (name-only and active listening) with idle auto-drop, call companion cues, the one-word "stop" catchphrase, and the tested don't-respond / stop-listening silence (quiet and acting on nothing overheard); whisper mode was designed but deprecated after live testing, its design preserved in the skill.
 
 ## More skills coming
 
-This repo is the toolkit's home — each skill gets its own release here, so download counts stay visible.
+This repo is the toolkit's home — each skill gets its own release here, so download counts stay visible. Watch the repo to see new skills as they land.
